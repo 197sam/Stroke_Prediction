@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About · Federated Stroke Prediction</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <header class="page-hero">
+      <div>
+        <p class="eyebrow">Mission</p>
+        <h1>Privacy-first stroke AI across hospitals</h1>
+        <p class="lede">Data stays local; only model updates move. Federated learning removes the tradeoff between collaboration and patient privacy.</p>
+      </div>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/data">Data</a>
+        <a href="/model">Model</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h3>What makes this system solid</h3>
+      <ul class="bullets">
+        <li>Federated averaging across 3 hospitals — no raw PHI leaves origin.</li>
+        <li>PySyft serialization keeps transport to model weights only.</li>
+        <li>Configurable: Logistic Regression for linear signal, DNN for higher capacity.</li>
+        <li>SQLite persistence ready for run logging and auditing.</li>
+        <li>Rich observability: charts, confusion matrix stats, and feature importance.</li>
+      </ul>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Federated flow</h3>
+        <ol class="bullets">
+          <li>Each hospital trains locally for N epochs.</li>
+          <li>Weights are serialized and sent to aggregator.</li>
+          <li>FedAvg combines weights proportional to sample counts.</li>
+          <li>Global model is redistributed; repeat for K rounds.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Security & privacy</h3>
+        <ul class="bullets">
+          <li>Data never leaves origin nodes.</li>
+          <li>Transport is weight-only; add TLS in deployment.</li>
+          <li>Auditability via run logs and deterministic seeds.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Clinical alignment</h3>
+        <ul class="bullets">
+          <li>10 clinically relevant features (age, glucose, BMI, comorbidities, lifestyle).</li>
+          <li>Balanced across public and hospital datasets (50k patients).</li>
+          <li>Target accuracy ≈ 0.988 on synthesized but realistic distributions.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

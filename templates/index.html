@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Federated Stroke Prediction</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <p class="eyebrow">Federated Deep Learning · Privacy First</p>
+            <h1>Stroke Prediction Command Center</h1>
+          </div>
+          <nav class="nav-links">
+            <a class="active" href="/">Home</a>
+            <a href="/data">Data</a>
+            <a href="/model">Model</a>
+            <a href="/about">About</a>
+          </nav>
+        </div>
+        <p class="lede">Three hospitals collaborate via federated learning. Data stays local; only model weights travel.</p>
+        <div class="hero-metrics">
+          <div class="metric-card" id="hero-accuracy"></div>
+          <div class="metric-card" id="hero-clients"></div>
+          <div class="metric-card" id="hero-privacy"></div>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="glass">
+          <h3>Train Now</h3>
+          <form id="train-form">
+            <label>Model
+              <select name="model_type">
+                <option value="logreg">Logistic Regression</option>
+                <option value="dnn">Deep Neural Network</option>
+              </select>
+            </label>
+            <label>Rounds <input type="number" name="rounds" value="5" min="1" max="10"></label>
+            <label>Local Epochs <input type="number" name="local_epochs" value="3" min="1" max="5"></label>
+            <label>Batch Size <input type="number" name="batch_size" value="1024" step="64"></label>
+            <label>Learning Rate <input type="number" name="lr" value="0.01" step="0.0001"></label>
+            <label>Decision Threshold <input type="number" name="threshold" value="0.4" step="0.05" min="0" max="1"></label>
+            <button type="submit">Start Federated Training</button>
+            <p class="hint" id="train-status">Idle</p>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid three">
+        <div class="card inference-card">
+          <h3>Patient Risk Inference</h3>
+          <form id="predict-form" class="form-grid">
+            <label>Age <input type="number" name="age" value="52" min="1" max="120" step="1"></label>
+            <label>Avg Glucose <input type="number" name="avg_glucose_level" value="110" step="0.1"></label>
+            <label>BMI <input type="number" name="bmi" value="26" step="0.1"></label>
+            <label>Hypertension
+              <select name="hypertension">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+            <label>Heart Disease
+              <select name="heart_disease">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+            <label>Sex
+              <select name="sex">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>Smoking Status
+              <select name="smoking_status">
+                <option value="never smoked">Never smoked</option>
+                <option value="formerly smoked">Formerly smoked</option>
+                <option value="smokes">Smokes</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </label>
+            <label>Residence Type
+              <select name="residence_type">
+                <option value="Urban">Urban</option>
+                <option value="Rural">Rural</option>
+              </select>
+            </label>
+            <label>Ever Married
+              <select name="ever_married">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <label>Work Type
+              <select name="work_type">
+                <option value="Private">Private</option>
+                <option value="Self-employed">Self-employed</option>
+                <option value="Govt_job">Govt job</option>
+                <option value="children">Children</option>
+                <option value="Never_worked">Never worked</option>
+              </select>
+            </label>
+            <button type="submit">Predict Stroke Risk</button>
+            <p class="hint" id="predict-status">Ready</p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Risk & Comparisons</h3>
+          <div id="prediction-result"></div>
+          <canvas id="risk-gauge" height="180"></canvas>
+          <canvas id="compare-chart" height="140"></canvas>
+        </div>
+
+        <div class="card">
+          <h3>Top Feature Contributions</h3>
+          <canvas id="contrib-chart" height="220"></canvas>
+          <p class="hint">If model is DNN, contributions may be empty.</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card" id="dataset-card">
+          <h3>Dataset Overview</h3>
+          <div class="stat-row">
+            <div><span class="label">Total Patients</span><span id="total-patients" class="value"></span></div>
+            <div><span class="label">Stroke Rate</span><span id="stroke-rate" class="value"></span></div>
+          </div>
+          <table id="source-table"></table>
+        </div>
+
+        <div class="card">
+          <h3>Feature Ranges</h3>
+          <table id="feature-ranges"></table>
+        </div>
+
+        <div class="card">
+          <h3>Recent Training</h3>
+          <canvas id="metric-chart" height="140"></canvas>
+          <div id="metric-summary"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Preview (first 30 rows)</h3>
+        <div class="table-scroll">
+          <table id="preview-table"></table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

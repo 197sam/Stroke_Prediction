@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data & Hospitals · Federated Stroke Prediction</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page wide">
+    <header class="page-hero">
+      <div>
+        <p class="eyebrow">Hospitals & Data</p>
+        <h1>Three collaborating hospitals, 50k patients, 10 features</h1>
+        <p class="lede">Interactive visuals: distribution, prevalence, lifestyle factors, and comorbidity patterns.</p>
+      </div>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a class="active" href="/data">Data</a>
+        <a href="/model">Model</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+
+    <section class="grid two">
+      <div class="card">
+        <h3>Hospitals</h3>
+        <ul class="bullets" id="hospital-list"></ul>
+      </div>
+      <div class="card">
+        <h3>Data Snapshot</h3>
+        <ul class="bullets" id="data-snapshot"></ul>
+      </div>
+    </section>
+
+    <section class="grid ten">
+      <div class="card"><h3>Label Balance</h3><canvas id="chart-label"></canvas></div>
+      <div class="card"><h3>By Source</h3><canvas id="chart-source"></canvas></div>
+      <div class="card"><h3>Smoking Status</h3><canvas id="chart-smoking"></canvas></div>
+      <div class="card"><h3>Residence Type</h3><canvas id="chart-residence"></canvas></div>
+      <div class="card"><h3>Ever Married</h3><canvas id="chart-married"></canvas></div>
+      <div class="card"><h3>Work Type</h3><canvas id="chart-work"></canvas></div>
+      <div class="card"><h3>Age</h3><canvas id="chart-age"></canvas></div>
+      <div class="card"><h3>Glucose</h3><canvas id="chart-glucose"></canvas></div>
+      <div class="card"><h3>BMI</h3><canvas id="chart-bmi"></canvas></div>
+      <div class="card"><h3>Hypertension × Heart Disease</h3><canvas id="chart-comorb"></canvas></div>
+    </section>
+  </div>
+  <script src="/static/js/data.js"></script>
+</body>
+</html>

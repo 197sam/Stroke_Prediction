@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model · Federated Stroke Prediction</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="page-hero">
+      <div>
+        <p class="eyebrow">Model</p>
+        <h1>Federated logistic / deep neural ensemble</h1>
+        <p class="lede">Choose linear interpretability or deep capacity. Both train federatively with FedAvg.</p>
+      </div>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/data">Data</a>
+        <a class="active" href="/model">Model</a>
+      </nav>
+    </header>
+
+    <section class="grid three">
+      <div class="card">
+        <h3>Logistic Regression</h3>
+        <ul class="bullets">
+          <li>Fast, convex, highly interpretable coefficients.</li>
+          <li>Great when signal is mostly linear and for feature importance.</li>
+          <li>Pairs with FedAvg for quick global convergence.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Deep Neural Network</h3>
+        <ul class="bullets">
+          <li>3 hidden layers with LayerNorm + GELU + Dropout.</li>
+          <li>Captures nonlinear interactions (e.g., age × glucose × lifestyle).</li>
+          <li>Configurable via the training form on the home page.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Federated Training Loop</h3>
+        <ol class="bullets">
+          <li>Initialize global weights.</li>
+          <li>Send weights to hospitals; train locally for E epochs.</li>
+          <li>Serialize weights; aggregate with FedAvg weighted by sample counts.</li>
+          <li>Repeat for K rounds; evaluate on holdout set.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h3>Feature Importance (LogReg)</h3>
+        <canvas id="chart-importance"></canvas>
+        <p class="hint">Run training on Home, then refresh to update stored weights.</p>
+      </div>
+      <div class="card">
+        <h3>Sample Metrics</h3>
+        <ul class="bullets" id="metric-list"></ul>
+      </div>
+    </section>
+  </div>
+  <script src="/static/js/model.js"></script>
+</body>
+</html>
